@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand — navy is primary, green + bright blue are accents */
+  --color-navy-950: #081627;
+  --color-navy-900: #0e2238;
+  --color-navy-800: #142c47;
+  --color-navy-700: #1a3550;
+  --color-ink: #0e2238;
+
+  /* Charcoal — premium dark sections that are not brand navy */
+  --color-charcoal-950: #0f1114;
+  --color-charcoal-900: #16191e;
+  --color-charcoal-800: #1f232a;
+
+  /* Neutrals */
+  --color-grey-50: #f7f8fa;
+  --color-grey-100: #f1f3f6;
+  --color-grey-200: #e3e7ec;
+  --color-grey-400: #9aa3ad;
+  --color-grey-600: #5c6670;
+
+  --color-accent-green: #2bae4d;
+  --color-accent-blue: #1e8fdb;
+  --color-accent-blue-dark: #1879bb;
+
+  --font-heading: var(--font-heading-src), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-body-src), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-src), ui-sans-serif, system-ui, sans-serif;
+
+  --container-content: 1280px;
+
+  --spacing-section: 2.5rem;
+  --spacing-section-tablet: 2.25rem;
+  --spacing-section-mobile: 2rem;
+  --spacing-header: 5rem;
+
+  --background-image-brand-swoosh: linear-gradient(90deg, #2bae4d 0%, #1e8fdb 100%);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-ink antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent-blue);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 3px;
+}
+
+/* Clearly marked content that is waiting on verified business information. */
+.pending {
+  @apply italic;
+  text-decoration: underline dashed color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
